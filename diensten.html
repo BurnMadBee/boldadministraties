@@ -3,76 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>βold Administraties — Diensten</title>
+<title>Diensten & pakketten | Boekhouder Maasland, Maassluis en Westland — Bold Administraties</title>
+<meta name="description" content="Administratie, btw- en belastingaangifte, cashflow-inzicht en BV-oprichting voor ondernemers in Maasland, Maassluis en het Westland. Vaste maandprijs, één vast aanspreekpunt.">
+<meta property="og:title" content="Diensten & pakketten | Boekhouder Maasland, Maassluis en Westland — Bold Administraties">
+<meta property="og:description" content="Administratie, btw- en belastingaangifte, cashflow-inzicht en BV-oprichting voor ondernemers in Maasland, Maassluis en het Westland. Vaste maandprijs, één vast aanspreekpunt.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-  :root { --bg:#fff1e5; --bg-alt:#f8e9d9; --surface:#fffaf5; --text:#33302e; --muted:#66605c; --accent:#0d7680; --border:#e8d5c4; }
+  :root { --bg:#fff1e5; --bg-alt:#f8e9d9; --surface:#fffaf5; --text:#33302e; --muted:#66605c; --accent:#0d7680; --accent-dark:#0a5c64; --border:#e8d5c4; --navy:#1e3a5f; --orange:#e07a3d; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  header { background:var(--bg); border-bottom:1px solid var(--border); padding:1.1rem 2.5rem; display:flex; justify-content:space-between; align-items:center; }
-  .logo { font-weight:650; font-size:1.25rem; letter-spacing:-0.2px; display:flex; align-items:center; gap:0.5rem; }
+  html { scroll-behavior:smooth; }
+  body { font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:var(--accent); }
+  header { background:var(--bg); border-bottom:1px solid var(--border); padding:0.9rem 2.5rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .logo { font-weight:650; font-size:1.25rem; letter-spacing:-0.2px; display:flex; align-items:center; gap:0.5rem; text-decoration:none; }
   .logo .name { color:var(--text); font-weight:600; letter-spacing:-0.3px; }
-  nav a { margin-left:1.75rem; color:var(--muted); text-decoration:none; font-size:0.92rem; }
-  nav a.active { color:var(--text); }
-  .page { padding:4rem 2.5rem; max-width:1100px; margin:0 auto; }
-  h1 { font-family:Georgia,serif; font-size:2.6rem; font-weight:500; margin-bottom:1rem; }
-  .lead { color:var(--muted); max-width:680px; margin-bottom:2.5rem; }
-  .service { display:grid; grid-template-columns:1fr 280px; gap:2.5rem; align-items:center; margin-bottom:3rem; padding-bottom:2rem; border-bottom:1px solid var(--border); }
-  .service:nth-child(even) { grid-template-columns:280px 1fr; }
-  .service:nth-child(even) .text { order:2; }
-  .service h2 { font-family:Georgia,serif; font-size:1.6rem; font-weight:500; margin-bottom:0.6rem; }
+  nav { display:flex; align-items:center; flex-wrap:wrap; }
+  nav a { margin-left:1.5rem; color:var(--muted); text-decoration:none; font-size:0.92rem; }
+  nav a:hover, nav a.active { color:var(--text); }
+  nav a.nav-cta { background:var(--accent); color:#fff; padding:0.5rem 1rem; border-radius:4px; font-weight:600; }
+  nav a.nav-cta:hover { background:var(--accent-dark); color:#fff; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 2.5rem; }
+  section { padding:4rem 0; }
+  .band { background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .kicker { font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:0.9rem; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.2rem,4.6vw,3.3rem); font-weight:500; letter-spacing:-0.8px; line-height:1.14; margin-bottom:1.1rem; }
+  h2 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.6rem,3vw,1.95rem); font-weight:500; margin-bottom:0.9rem; line-height:1.2; }
+  h3 { font-size:1.12rem; margin-bottom:0.4rem; }
+  .lead { font-size:1.15rem; color:var(--muted); margin-bottom:1.6rem; max-width:640px; }
+  .intro { color:var(--muted); max-width:700px; margin-bottom:2rem; }
+  .actions { display:flex; gap:0.75rem; flex-wrap:wrap; }
+  .btn-primary { display:inline-block; background:var(--accent); color:#fff; padding:0.9rem 1.6rem; border-radius:4px; font-weight:600; text-decoration:none; font-size:0.98rem; }
+  .btn-primary:hover { background:var(--accent-dark); }
+  .btn-secondary { display:inline-block; background:transparent; color:var(--text); padding:0.9rem 1.4rem; border:1px solid var(--border); border-radius:4px; font-weight:600; text-decoration:none; font-size:0.98rem; }
+  .btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+  .hero { display:grid; grid-template-columns:1.05fr 0.95fr; gap:3rem; align-items:center; padding-top:4rem; padding-bottom:3rem; }
+  .hero-img { width:100%; height:380px; object-fit:cover; border-radius:8px; border:1px solid var(--border); display:block; }
+  .figure-note { font-size:0.78rem; color:var(--muted); margin-top:0.4rem; }
+  .trust { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; padding:1.4rem 0; }
+  .trust div { font-size:0.92rem; color:var(--muted); padding-left:1rem; border-left:3px solid var(--orange); }
+  .trust strong { display:block; color:var(--text); font-size:0.98rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+  .grid4 { grid-template-columns:repeat(4,1fr); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:1.5rem; }
+  .card p { color:var(--muted); font-size:0.96rem; }
+  .card .more { display:inline-block; margin-top:0.8rem; font-size:0.92rem; font-weight:600; text-decoration:none; }
+  .num { font-family:Georgia,serif; font-size:1.7rem; color:var(--orange); line-height:1; margin-bottom:0.5rem; }
+  .sector { background:var(--surface); border:1px solid var(--border); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; }
+  .sector img { width:100%; height:170px; object-fit:cover; display:block; }
+  .sector div { padding:1.1rem 1.3rem 1.3rem; }
+  .sector p { color:var(--muted); font-size:0.94rem; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; }
+  .split img { width:100%; height:340px; object-fit:cover; border-radius:8px; border:1px solid var(--border); display:block; }
+  .checks { list-style:none; margin:1rem 0 1.5rem; }
+  .checks li { padding-left:1.7rem; position:relative; margin-bottom:0.45rem; color:var(--muted); }
+  .checks li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .about { display:grid; grid-template-columns:260px 1fr; gap:2.5rem; align-items:center; }
+  .portrait { aspect-ratio:1/1; border-radius:8px; border:1px dashed var(--border); background:var(--surface); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1rem; color:var(--muted); font-size:0.85rem; }
+  .portrait .beta { font-family:Georgia,serif; font-size:4.5rem; font-weight:600; line-height:1; background:linear-gradient(135deg,#e07a3d 0%,#e07a3d 45%,#1e3a5f 55%,#1e3a5f 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .todo { display:inline-block; font-size:0.8rem; background:#fdf0d5; border:1px dashed #d9b36a; color:#7a5a12; padding:0.15rem 0.6rem; border-radius:4px; }
+  .voorstel { display:inline-block; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; background:#fdf0d5; border:1px dashed #d9b36a; color:#7a5a12; padding:0.1rem 0.5rem; border-radius:4px; font-weight:600; vertical-align:middle; }
+  .cta-band { background:var(--navy); color:#fff; border-radius:10px; padding:2.5rem; display:grid; grid-template-columns:1.4fr 1fr; gap:2rem; align-items:center; }
+  .cta-band h2 { color:#fff; margin-bottom:0.5rem; }
+  .cta-band p { color:#d7e0ea; }
+  .cta-band .btn-primary { background:var(--orange); }
+  .cta-band .btn-primary:hover { background:#c9682e; }
+  .cta-band .btn-secondary { color:#fff; border-color:#6d84a3; }
+  .price { font-family:Georgia,serif; font-size:2rem; line-height:1.1; }
+  .price small { font-family:system-ui,sans-serif; font-size:0.8rem; color:var(--muted); font-weight:400; }
+  .service { display:grid; grid-template-columns:1fr 340px; gap:2.5rem; align-items:center; padding:2.5rem 0; border-bottom:1px solid var(--border); }
+  .service:nth-of-type(even) { grid-template-columns:340px 1fr; }
+  .service:nth-of-type(even) .text { order:2; }
+  .service img { width:100%; height:230px; object-fit:cover; border-radius:8px; border:1px solid var(--border); display:block; }
+  .service .tag { font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .service h2 { margin:0.2rem 0 0.6rem; }
   .service p { color:var(--muted); }
-  .btn { display:inline-block; background:var(--accent); color:white; padding:0.8rem 1.4rem; border-radius:4px; text-decoration:none; font-weight:600; margin-top:1.5rem; }
-  @media(max-width:800px){ .service, .service:nth-child(even){ grid-template-columns:1fr; } .service:nth-child(even) .text{ order:0; } }
+  .faq details { border-bottom:1px solid var(--border); padding:1rem 0; }
+  .faq summary { cursor:pointer; font-weight:600; }
+  .faq p { color:var(--muted); margin-top:0.5rem; }
+
+  .snelstart-note { display:flex; align-items:center; gap:1rem 1.4rem; flex-wrap:wrap; margin-top:1.6rem; color:var(--muted); font-size:0.96rem; }
+  .snelstart-note .with-logo { display:flex; align-items:center; gap:0.55rem; color:var(--text); font-weight:600; white-space:nowrap; }
+  .snelstart-note img { height:28px; width:auto; display:block; }
+  .snelstart-note p { margin:0; max-width:40rem; }
+  footer { border-top:1px solid var(--border); padding:2.5rem 0 2rem; color:var(--muted); font-size:0.88rem; }
+  footer .cols { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:2rem; margin-bottom:1.5rem; }
+  footer h4 { color:var(--text); font-size:0.9rem; margin-bottom:0.4rem; }
+  footer a { color:var(--muted); }
+  footer .credits { font-size:0.78rem; border-top:1px solid var(--border); padding-top:1rem; }
+  @media (max-width:1000px) { .grid4 { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:860px) {
+    .grid4 { grid-template-columns:1fr; }
+    header { padding:0.8rem 1.25rem; }
+    nav a { margin-left:1rem; }
+    .wrap { padding:0 1.25rem; }
+    section { padding:2.8rem 0; }
+    .hero, .split, .about, .cta-band, .service, .service:nth-of-type(even) { grid-template-columns:1fr; }
+    .service:nth-of-type(even) .text { order:0; }
+    .hero { gap:1.5rem; padding-top:2rem; }
+    .hero-img { height:240px; }
+    .split img { height:240px; }
+    .trust { grid-template-columns:1fr 1fr; }
+    .about { gap:1.2rem; } .portrait { max-width:200px; }
+    footer .cols { grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">
+  <a class="logo" href="index.html" aria-label="Bold Administraties, naar de homepage">
     <img src="logo.svg" alt="β" width="36" height="36" style="display:block;">
-    <div class="name">Bold Administraties</div>
-  </div>
+    <span class="name">Bold Administraties</span>
+  </a>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="diensten.html" class="active">Diensten</a>
-    <a href="aanpak.html">Aanpak</a>
-    <a href="blog.html">Blog</a>
-    <a href="contact.html">Contact</a>
+    <a href="index.html">Home</a><a href="diensten.html" class="active">Diensten</a><a href="aanpak.html">Aanpak</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+    <a class="nav-cta" href="contact.html">Gratis kennismaking</a>
   </nav>
 </header>
-<div class="page">
-  <h1>Diensten</h1>
-  <p class="lead">Financiële ondersteuning die met je onderneming meegroeit. Van een solide basis tot inzicht waarmee je betere keuzes maakt. Alles onder één dak, met persoonlijke aandacht.</p>
 
-  <div class="service">
-    <div class="text">
-      <h2>Financiële basis op orde</h2>
-      <p>Administratie, boekhouding, BTW- en andere aangiften, jaarafsluiting. Professioneel, efficiënt en altijd actueel. Zodat jij geen omkijken hebt en kunt ondernemen.</p>
-    </div>
-  </div>
-
-  <div class="service">
-    <div class="text">
-      <h2>Inzicht & sturen</h2>
-      <p>Actuele cijfers over cashflow, prestaties en wat eraan komt. We maken de cijfers begrijpelijk zodat je weet waar je staat en tijdig kunt bijsturen.</p>
-    </div>
-  </div>
-
-  <div class="service">
-    <div class="text">
-      <h2>BV opzetten & structuur</h2>
-      <p>Begeleiding bij oprichting van een BV of holding, van notaris tot KvK en UBO. Ook praktische hulp bij andere juridische en structurele vragen.</p>
-    </div>
-  </div>
-
-  <div class="service">
-    <div class="text">
-      <h2>Partner bij groei</h2>
-      <p>Bij investeringen, cashflow-vraagstukken of volgende stappen denken we praktisch mee. Een klein team dat jouw onderneming kent en vooruitkijkt.</p>
-    </div>
-  </div>
-
-  <a class="btn" href="contact.html">Plan een kennismaking</a>
+<main>
+<div class="wrap" style="padding-top:3.5rem;">
+  <div class="kicker">Diensten</div>
+  <h1>Diensten en pakketten voor ondernemers in Maasland en omgeving</h1>
+  <p class="lead">Van een administratie die klopt tot hulp bij een BV. Je kiest wat je uit handen geeft, en betaalt een vast bedrag per maand. Met één vast aanspreekpunt.</p>
+  <div class="actions"><a class="btn-primary" href="contact.html">Plan een gratis kennismaking</a><a class="btn-secondary" href="#pakketten">Bekijk de pakketten</a></div>
 </div>
+<div class="wrap" style="margin-top:2rem;">
+  <div class="service" id="administratie">
+    <div class="text"><div class="tag">Administratie &amp; aangiften</div><h2>Je administratie en aangiften op orde</h2><p>Je bonnen en facturen worden bijgehouden en je aangiften komen op tijd binnen. Zo heb je geen omkijken naar de Belastingdienst.</p><ul class="checks"><li>Boekhouding en verwerking van bonnen en facturen</li><li>Btw-aangifte en jaarafsluiting</li><li>Aangifte inkomstenbelasting en vennootschapsbelasting</li><li>Vragen tussendoor beantwoord door dezelfde persoon</li></ul></div>
+    <img src="werkplek.jpg" alt="Werkplek met laptop, notitieboek en rekenmachine" loading="lazy" width="1024" height="768">
+  </div>
+  <div class="service" id="inzicht">
+    <div class="text"><div class="tag">Inzicht in je cijfers</div><h2>Weet waar je staat, en wat eraan komt</h2><p>Cijfers zijn pas nuttig als je ze begrijpt. Je krijgt actueel inzicht in omzet, kosten en cashflow, in gewone taal.</p><ul class="checks"><li>Overzicht van omzet, kosten en liquiditeit</li><li>Signalen op tijd, bijvoorbeeld bij een lage kasstand of een grote betaling</li><li>Hulp bij het opzij zetten voor belasting</li></ul></div>
+    <img src="horeca.jpg" alt="Gezellig café met espressomachine, een voorbeeld van een lokale zaak" loading="lazy" width="1024" height="768">
+  </div>
+  <div class="service" id="bv">
+    <div class="text"><div class="tag">BV &amp; structuur</div><h2>Een BV of holding oprichten, zonder gedoe</h2><p>Overweeg je een BV? We bespreken eerst of het past bij jouw situatie. Daarna begeleid ik de oprichting, met de notaris, de KvK-inschrijving en het UBO-register.</p><ul class="checks"><li>Advies: wanneer loont een BV, en wanneer niet</li><li>Begeleiding bij notaris, KvK en UBO</li><li>Daarna de administratie, jaarrekening en aangiften erbij</li></ul></div>
+    <img src="maassluis-haven.jpg" alt="Zicht op de haven van Maassluis" loading="lazy" width="1024" height="768">
+  </div>
+  <div class="service" id="advies">
+    <div class="text"><div class="tag">Meedenken &amp; advies</div><h2>Een partner voor de volgende stap</h2><p>Een investering, een nieuwe medewerker of een andere keuze die geld kost? Je legt het voor aan iemand die je cijfers kent en praktisch meedenkt.</p><ul class="checks"><li>Meedenken bij investeringen en financiering</li><li>Praktische tips voor het einde van het jaar</li><li>Korte lijnen: bellen, appen of mailen</li></ul></div>
+    <img src="westland-kassen.jpg" alt="Glazen kassen langs het water in het Westland" loading="lazy" width="1024" height="768">
+  </div>
+</div>
+
+<section class="band" id="voor-wie">
+  <div class="wrap">
+    <div class="kicker">Per sector</div>
+    <h2>Dit speelt er vaak in jouw branche</h2>
+    <div class="grid grid4" style="margin-top:1.5rem;">
+      <div class="card"><h3>Zakelijke dienstverlening</h3><p>Facturen en btw, een wisselend aantal opdrachten en de vraag of je urencriterium en een eventuele BV kloppen.</p></div>
+      <div class="card"><h3>Handel &amp; retail</h3><p>Dagomzet uit de kassa of webshop, btw-tarieven en een bijgewerkte administratie van inkoop en voorraad.</p></div>
+      <div class="card"><h3>Horeca &amp; hospitality</h3><p>Dagomzet, kosten die snel oplopen en btw met verschillende tarieven. Overzicht houdt je zaak gezond.</p></div>
+      <div class="card"><h3>Creatieve sector</h3><p>Wisselende inkomsten, investeringen in apparatuur en een voorlopige aanslag die bij je jaar past.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pakketten">
+  <div class="wrap">
+    <div class="kicker">Pakketten</div>
+    <h2>Een vast bedrag per maand</h2>
+    <p class="intro">Alle bedragen zijn per maand en exclusief btw. Past geen pakket precies? Dan maak ik een voorstel op maat.</p>
+    <div class="grid grid4">
+      <div class="card"><h3>Zzp Basis</h3><div class="price">€ 100 <small>per maand</small></div><ul class="checks"><li>Administratie verwerken</li><li>Maximaal 30 mutaties (boekingen) per maand</li><li>Bij meer mutaties ga je automatisch over naar ZZP Plus</li><li>Btw-aangiften</li><li>Jaarcijfers</li><li>IB-aangifte ondernemer</li><li>Vragen tussendoor</li></ul><a class="btn-secondary" href="contact.html">Kennismaken</a></div>
+      <div class="card"><h3>ZZP Plus</h3><div class="price">€ 135 <small>per maand</small></div><ul class="checks"><li>Alles uit Basis, zonder limiet van 30 mutaties</li><li>Kwartaaloverzicht cashflow</li><li>Aangifte fiscale partner</li><li>Check voorlopige aanslag</li></ul><a class="btn-secondary" href="contact.html">Kennismaken</a></div>
+      <div class="card"><h3>BV</h3><div class="price">€ 300 <small>per maand</small></div><ul class="checks"><li>Administratie en btw</li><li>Jaarrekening en deponering</li><li>Vennootschapsbelasting</li><li>IB-aangifte DGA</li><li>Salaris apart per loonstrook</li></ul><a class="btn-secondary" href="contact.html">Kennismaken</a></div>
+      <div class="card"><h3>Holding + werk-BV</h3><div class="price">vanaf € 375 <small>per maand</small></div><ul class="checks"><li>Op offerte, afhankelijk van je structuur</li><li>Eerst een gesprek, dan een voorstel</li></ul><a class="btn-secondary" href="contact.html">Kennismaken</a></div>
+    </div>
+    <div class="snelstart-note">
+      <div class="with-logo">Wij werken met <img src="snelstart-logo.svg" alt="SnelStart" width="159" height="28"></div>
+      <p>We werken in SnelStart. De licentiekosten van SnelStart worden apart in rekening gebracht.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding:3rem 0;">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Niet zeker wat bij je past?</h2><p>Dat hoef je vooraf niet te weten. Vertel waar je nu staat, dan kijken we samen wat past. Je kunt ook de gratis jaarafsluitingscheck van 30 minuten inplannen.</p></div>
+      <div class="actions" style="flex-direction:column;align-items:flex-start;"><a class="btn-primary" href="contact.html">Plan een gratis kennismaking</a><a class="btn-secondary" href="tel:+31649283080">Bel 06 49 28 30 80</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>βold Administraties</h4>Administratiekantoor, gevestigd in Maasland.<br>Voor ondernemers in Maasland, Maassluis, het Westland en omgeving.</div>
+      <div><h4>Contact</h4>Bel of app: <a href="tel:+31649283080">06 49 28 30 80</a><br><a href="mailto:info@boldadministraties.nl">info@boldadministraties.nl</a><br><a href="contact.html">Plan een kennismaking</a></div>
+      <div><h4>Bedrijfsgegevens</h4>Bold Administraties is een handelsnaam van Bold Finance B.V.<br>KvK 92255930 · Maasland</div>
+    </div>
+    <div class="credits">Foto’s: Maasland (molen De Drie Lelies) © Michielverbeek, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, via Wikimedia Commons · Westlandse kassen (Poeldijk) © Michielverbeek, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons · Maassluis (de Haven) © OnwardToThePast, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, via Wikimedia Commons. Overige beelden zijn sfeerbeelden (AI-gegenereerd) en tonen geen echte klanten.</div>
+  </div>
+</footer>
 </body>
 </html>
